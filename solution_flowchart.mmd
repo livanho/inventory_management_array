@@ -1,0 +1,23 @@
+flowchart TD
+    A([Start]) --> B["Set n = len(inventory), possible_dups = 0, last = n - 1, i = 0"]
+    B --> C{"Is i <= last - possible_dups?"}
+    C -- No --> H["Set j = last - possible_dups"]
+    C -- Yes --> D{"Is inventory[i] == 0?"}
+    D -- No --> E["i = i + 1"]
+    E --> C
+    D -- Yes --> F{"Is i == last - possible_dups?"}
+    F -- Yes --> G["Set inventory[last] = 0; last = last - 1; break"]
+    G --> H
+    F -- No --> I["possible_dups = possible_dups + 1; i = i + 1"]
+    I --> C
+
+    H --> J{"Is j >= 0?"}
+    J -- No --> K([End])
+    J -- Yes --> L{"Is inventory[j] == 0?"}
+    L -- No --> M["Set inventory[j + possible_dups] = inventory[j]"]
+    M --> N["j = j - 1"]
+    N --> J
+    L -- Yes --> O["Set inventory[j + possible_dups] = 0"]
+    O --> P["possible_dups = possible_dups - 1"]
+    P --> Q["Set inventory[j + possible_dups] = 0"]
+    Q --> N

@@ -1,0 +1,15 @@
+flowchart TD
+    A([Start]) --> B["Input inventory array"]
+    B --> C["Initialize pointers and counters"]
+    C --> D{"Any zeros that can be duplicated?"}
+    D -- No --> E["Keep array unchanged"]
+    D -- Yes --> F["Count duplicable zeros in first pass"]
+    F --> G["Traverse from right to left"]
+    G --> H{"Current value is zero?"}
+    H -- No --> I["Copy value to shifted position"]
+    H -- Yes --> J["Write zero twice within bounds"]
+    I --> K{"More elements left?"}
+    J --> K
+    K -- Yes --> G
+    K -- No --> L([End])
+    E --> L
